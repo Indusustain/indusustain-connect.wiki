@@ -26,7 +26,23 @@
 │                              TimescaleDB (Port 5432)                   │
 └────────────────────────────────────────────────────────────────────────┘
 ```
+```text
+Multi-Subdomain Architecture (Common in Large Enterprise / Microservices)
+Services are strictly separated by dedicated subdomains:
 
+Frontend Dashboard: [https://connect.indusustain.co.in](https://connect.indusustain.co.in) (Hosted on GitHub Pages, Vercel, or AWS S3/CloudFront)
+
+Go Backend API: [https://api.connect.indusustain.co.in](https://api.connect.indusustain.co.in) (Hosted on AWS EC2)
+
+MQTT Broker: [https://mqtt.connect.indusustain.co.in](https://mqtt.connect.indusustain.co.in) (Hosted on EC2 or Managed Broker)
+
+When Tech Companies Use This:
+Decoupled Teams: Frontend developers deploy independently to Vercel/GitHub Pages via CI/CD pipelines without ever touching backend server infrastructure.
+
+Independent Scaling: The API server and static CDN can scale, migrate, or fail independently without affecting each other.
+
+Global CDN Offloading: Serving static React/Vue assets from global edge CDNs (Cloudflare/AWS CloudFront) reduces load on backend compute servers.
+```
 
 AWS EC2 configuration
 
