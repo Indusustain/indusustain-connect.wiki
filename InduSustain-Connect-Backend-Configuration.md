@@ -1,3 +1,33 @@
+### InduSustain Connect System Architecture
+```text
+┌────────────────────────────────────────────────────────────────────────┐
+│                        GITHUB PAGES (Static CDN)                       │
+│                                                                        │
+│  connect.indusustain.co.in ──► React / SCADA Frontend (Login Page)     │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                        HTTP Requests / WebSockets
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                        AWS EC2 (InduSustain Stack)                     │
+│                                                                        │
+│  api.connect.indusustain.co.in  ──► Nginx Proxy                        │
+│                                          │                             │
+│                  ┌───────────────────────┴──────────────────────┐      │
+│                  │                                              │      │
+│                  ▼                                              ▼      │
+│        Go API (Port 8080)                          Mosquitto (Port 9001│
+│  (Auth, Queries, Control Commands)                 (Live WebSockets)   │
+│                  │                                             │       │
+│                  └───────────────────────┬─────────────────────┘       │
+│                                          │                             │
+│                                          ▼                             │
+│                              TimescaleDB (Port 5432)                   │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+
 AWS EC2 configuration
 
 Application and OS Images (Amazon Machine Image) <br>
