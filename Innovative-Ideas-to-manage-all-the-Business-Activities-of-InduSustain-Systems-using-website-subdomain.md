@@ -1,4 +1,3 @@
-# Innovative Ideas to manage all the Business Activities of InduSustain Systems using website subdomain
 Between 150 to over 300 active subdomains directly under the main github.com domain. <br>
 
 The subdomains are organized into distinct technical categories based on the service they provide: <br>
