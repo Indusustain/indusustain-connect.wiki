@@ -98,6 +98,35 @@ Quick API health check : $curl -k https://localhost/api/v1/health
 ```
 What's next ? <br>
 0. Setting up the data pipeline from gateway --> server --> write to database  <br>
+```text
+[ LoRaWAN / Modbus ]
+          │
+          ▼
+   ┌──────────────┐
+   │ RAK Gateway  │
+   └──────┬───────┘
+          │ (MQTT over Port 1883)
+          ▼
+┌────────────────────┐      (Internal Docker Net)      ┌─────────────────────────┐
+│  Mosquitto Broker  ├────────────────────────────────►│       Go API Engine     │
+└────────────────────┘                                 └────────────┬────────────┘
+                                                                    │ (JSONB / Hypertable)
+                                                                    ▼
+                                                       ┌─────────────────────────┐
+                                                       │ TimescaleDB (PostgreSQL)│
+                                                       └─────────────────────────┘
+
+
+Component                | Status                 | Details
+
+Ingress (Nginx)          | Online                 | Enforcing HTTPS, proxying requests to the API cleanly on /api/v1/
+Broker (Mosquitto)       | Connected              | Active on ports 1883/9001, accepting incoming payloads from gateways
+Backend Service          | Online                 | Connected to MQTT, listening on port 8080, handling health checks
+Database Storage         | Ready                  | TimescaleDB hypertable initialized with metrics JSONB schema for EAV time-series storage
+
+
+```
+
 1.Nginx Reverse Proxy: Route public traffic ([https://api.connect.indusustain.co.in](https://api.connect.indusustain.co.in)) to the Go API or Mosquitto WebSockets (9001). <br>
 
 2.REST Endpoints in Go: Add HTTP routes (e.g., GET /api/v1/telemetry/latest) so your frontend SCADA dashboard can fetch historical time-series data. <br>
