@@ -7,7 +7,7 @@ Here is a recommended roadmap for what to tackle next:
 Schema Versioning: Set up a database migration tool (like golang-migrate or go-goose) so database schema changes are tracked in version control and applied cleanly across environments.
 
 Database Backups: Configure automated pg_dump cron jobs or automated snapshot policies in AWS for your TimescaleDB instance.
-
+Approach :using an Entity-Attribute-Value (EAV) + JSONB hybrid schema in TimescaleDB.
 2. Monitoring & Logging Stack
 Centralized Logging: Configure Docker log rotation (max-size: "10m", max-file: "3") in your docker-compose.yml so logs don't fill up the EC2 disk over time.
 
