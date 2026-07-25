@@ -86,6 +86,16 @@ Architecture Flow
     ├── go.sum
     └── main.go
 ```
+```text
+Whenever you need to interact with the API or view logs going forward:</p>
+Action : $ Command
+
+View real-time API logs : $docker compose logs -f api
+Check overall container status :  $docker ps
+Rebuild API after code edits : $compose up -d --build api
+Quick API health check : $curl -k https://localhost/api/v1/health
+
+```
 What's next ? <br>
 0. Setting up the data pipeline from gateway --> server --> write to database  <br>
 1.Nginx Reverse Proxy: Route public traffic ([https://api.connect.indusustain.co.in](https://api.connect.indusustain.co.in)) to the Go API or Mosquitto WebSockets (9001). <br>
