@@ -79,8 +79,8 @@ $ mosquitto_pub \
     "humidity(%)": 42.0
   }'
 ```
-5. Automatic Robotic Cleaning System (ARCS)
-Topic: telemetry/ARCS-ROBOT-01/data
+5. Automatic Robotic Cleaning System (ARCS) <br>
+Topic: telemetry/ARCS-ROBOT-01/data <br>
 ```text
 Bash
 $ mosquitto_pub \
@@ -97,8 +97,8 @@ $ mosquitto_pub \
     "status_code": 0
   }'
 ```
-6. Main Plant Energy Meter (HT Metering)
-Topic: telemetry/HT-METER-01/data
+6. Main Plant Energy Meter (HT Metering) <br>
+Topic: telemetry/HT-METER-01/data <br>
 ```text
 Bash
 $ mosquitto_pub \
@@ -115,8 +115,8 @@ $ mosquitto_pub \
     "frequency(Hz)": 50.02
   }'
 ```
-7. Water Management System (WMS)
-Tracks pump operations, reservoir storage, flow rates, and water pressure.
+7. Water Management System (WMS) <br>
+Tracks pump operations, reservoir storage, flow rates, and water pressure. <br>
 ```text
 $ mosquitto_pub \
   -h api.connect.indusustain.co.in \
@@ -134,8 +134,8 @@ $ mosquitto_pub \
     "turbidity(NTU)": 1.1
   }'
 ```
-8. Sewage Treatment Plant (STP)
-Monitors biological treatment parameters, chemical levels, and discharge quality.
+8. Sewage Treatment Plant (STP) <br>
+Monitors biological treatment parameters, chemical levels, and discharge quality. <br>
 ```text
 mosquitto_pub \
   -h api.connect.indusustain.co.in \
@@ -154,8 +154,8 @@ mosquitto_pub \
     "sludge_level(m)": 1.65
   }'
 ```
-9.Transmission Line Monitoring System (TLMS)
-Tracks high-voltage electrical parameters, conductor temperature, and ambient environmental conditions.
+9.Transmission Line Monitoring System (TLMS) <br>
+Tracks high-voltage electrical parameters, conductor temperature, and ambient environmental conditions. <br>
 ```text
 $ mosquitto_pub \
   -h api.connect.indusustain.co.in \
@@ -175,8 +175,8 @@ $ mosquitto_pub \
   }'
 ```
 
-10.Heavy Industrial Motor / VFD
-Designed for predictive maintenance (PdM) tracking vibration, temperature, load, and power.
+10.Heavy Industrial Motor / VFD <br>
+Designed for predictive maintenance (PdM) tracking vibration, temperature, load, and power. <br>
 ```text
 mosquitto_pub \
   -h api.connect.indusustain.co.in \
@@ -196,8 +196,8 @@ mosquitto_pub \
     "motor_status": 1
   }'
 ```
-11.Solar Inverter / PV Array
-Tracks generation performance, grid output, and inverter conversion efficiency.
+11.Solar Inverter / PV Array <br>
+Tracks generation performance, grid output, and inverter conversion efficiency. <br>
 ```text
 mosquitto_pub \
   -h api.connect.indusustain.co.in \
@@ -216,7 +216,130 @@ mosquitto_pub \
     "inverter_status": 1
   }'
 ```
+⛏️ Mining Industry Assets <br>
+12 .Conveyor Belt System (Bulk Material Transport) <br>
+Monitors high-stress bearing temperatures, belt alignment, and pull-cord safety switches to prevent catastrophic friction fires or belt tears. <br>
+```text
+Bash
+$ mosquitto_pub \
+  -h api.connect.indusustain.co.in \
+  -p [1](https://oxmaint.com/industries/steel-plant/conveyor-maintenance-steel-plant)883 \
+  -t "telemetry/MINING-CONVEYOR-04/data" \
+  -m '{
+    "device_id": "MINING-CONVEYOR-04",
+    "entity_type": "OVERLAND_CONVEYOR",
+    "timestamp": 1785164040,
+    "bearing_temp(C)": 68.5,
+    "vibration_velocity(mm/s)": 4.2,
+    "belt_speed(m/s)": 3.5,
+    "motor_current(A)": 145.2,
+    "misalignment_fault": false,
+    "pull_cord_status": 0
+  }'
+```
+13.Jaw Crusher (Primary Ore Processing) <br>
+Tracks extreme shock loads, hydraulic pressure, and structural vibration to protect the equipment from uncrushable materials (tramp iron). <br>
+```text
+Bash
+$ mosquitto_pub \
+  -h api.connect.indusustain.co.in \
+  -p 1883 \
+  -t "telemetry/MINING-CRUSHER-01/data" \
+  -m '{
+    "device_id": "MINING-CRUSHER-01",
+    "entity_type": "JAW_CRUSHER",
+    "timestamp": 1785164040,
+    "eccentric_shaft_rpm": 220,
+    "vibration_g": 3.8,
+    "hydraulic_pressure(bar)": 165.0,
+    "main_motor_kw": 185.5,
+    "lubrication_flow(L/min)": 12.4,
+    "status_code": 0
+  }'
+```
+🔥 Thermal Power Plant Assets <br>
+14.Boiler Feed Pump (Critical High-Pressure Water Delivery) <br>
+Tracks cavitation risks, seal leakage, and thrust bearing wear. A failure here instantly drops a power generation unit offline.<br>
+```text
+Bash
+$ mosquitto_pub \
+  -h api.connect.indusustain.co.in \
+  -p 1883 \
+  -t "telemetry/TPP-BFP-02A/data" \
+  -m '{
+    "device_id": "TPP-BFP-02A",
+    "entity_type": "BOILER_FEED_PUMP",
+    "timestamp": 1785164040,
+    "pump_rpm": 4200,
+    "discharge_pressure(MPa)": 18.2,
+    "suction_pressure(MPa)": 1.4,
+    "bearing_de_temp(C)": 74.1,
+    "seal_water_leakage(L/h)": 0.4,
+    "vibration_axial(um)": 28.5
+  }'
+```
+15.Induced Draft (ID) Fan (Exhaust Flue Gas System) <br>
+Monitors toxic ash buildup on heavy fan blades and severe vibration imbalances that can tear the fan from its foundation.<br>
+```text
+Bash
+$ mosquitto_pub \
+  -h api.connect.indusustain.co.in \
+  -p 1883 \
+  -t "telemetry/TPP-IDFAN-01B/data" \
+  -m '{
+    "device_id": "TPP-IDFAN-01B",
+    "entity_type": "INDUCED_DRAFT_FAN",
+    "timestamp": 1785164040,
+    "fan_speed(rpm)": 740,
+    "bearing_vibration(mm/s)": 5.8,
+    "motor_winding_temp(C)": 88.3,
+    "inlet_draft(Pa)": -1200,
+    "bearing_oil_level(%)": 92.0,
+    "status_code": 0
+  }'
+```
+🏗️ Steel Industry Assets <br>
+16.Blast Furnace Cooling Stave (Smelting Infrastructure)<br>
+Monitors water flow rates and temperature differences across furnace walls to prevent catastrophic molten iron breakouts.<br>
+```text
+Bash
+$mosquitto_pub \
+  -h api.connect.indusustain.co.in \
+  -p 1883 \
+  -t "telemetry/STEEL-BF1-STAVE12/data" \
+  -m '{
+    "device_id": "STEEL-BF1-STAVE12",
+    "entity_type": "BF_COOLING_STAVE",
+    "timestamp": 1785164040,
+    "water_inlet_temp(C)": 32.5,
+    "water_outlet_temp(C)": 38.1,
+    "delta_temp(C)": 5.6,
+    "water_flow(m3/h)": 45.2,
+    "heat_flux(kW/m2)": 22.4,
+    "thermocouple_body_temp(C)": 285.0
+  }'
+```
+17.Hot Rolling Mill Stand (Steel Shaping & Compression)<br>
+Measures extreme rolling forces, roll neck bearing heat, and roll speeds to ensure product gauge quality and prevent roll breakage.<br>
+```text
+Bash
+$ mosquitto_pub \
+  -h api.connect.indusustain.co.in \
+  -p 1883 \
+  -t "telemetry/STEEL-HSM-STAND03/data" \
+  -m '{
+    "device_id": "STEEL-HSM-STAND03",
+    "entity_type": "ROLLING_MILL_STAND",
+    "timestamp": 1785164040,
+    "roll_force(kN)": 24500,
+    "roll_speed(m/s)": 12.5,
+    "motor_torque(Nm)": 85000,
+    "drive_end_bearing_temp(C)": 62.8,
+    "hydraulic_screwdown_pos(mm)": 42.15,
+    "lubrication_pressure(bar)": 6.2
+  }'
+```
 💡 Quick Tips for IoT MQTT Publishing
-Consistent Schema: Stick to a consistent JSON structure across all asset types so your MQTT broker or backend pipeline can parse parameters effortlessly.
+Consistent Schema: Stick to a consistent JSON structure across all asset types so your MQTT broker or backend pipeline can parse parameters effortlessly.<br>
 
 Topic Naming Convention: Using telemetry/<ASSET_ID>/data keeps topic hierarchies clean for subscriptions like telemetry/+/data or telemetry/#.
