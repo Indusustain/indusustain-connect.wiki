@@ -1,11 +1,10 @@
-```text
 Here are the production-ready mosquitto_pub commands tailored to match your system's dynamic wildcard scheme (telemetry/+/data).
 
 When published, your UI engine will extract the payload keys and render badges for units like V, A, kW, kWh, °C, %, and W/m².
 
 1. Battery Energy Storage System (BESS / Container)
 Topic: telemetry/BESS-CONTAINER-01/data
-
+```text
 Bash
 $ mosquitto_pub \
   -h api.connect.indusustain.co.in \
@@ -22,9 +21,10 @@ $ mosquitto_pub \
     "active_power(kW)": 90.6,
     "system_status": 1
   }'
+```
 2. Central Inverter / Power Conversion System (PCS)
 Topic: telemetry/INVERTER-BLOCK-A/data
-
+```text
 Bash
 $ mosquitto_pub \
   -h api.connect.indusustain.co.in \
@@ -40,9 +40,10 @@ $ mosquitto_pub \
     "efficiency(%)": 98.6,
     "temperature(°C)": 42.1
   }'
+```
 3. String Monitoring Box (SMB / SCB)
 Topic: telemetry/SMB-ARRAY-04/data
-
+```text
 Bash
 $ mosquitto_pub \
   -h api.connect.indusustain.co.in \
@@ -58,9 +59,10 @@ $ mosquitto_pub \
     "internal_temp(°C)": 38.4,
     "spd_status": 1
   }'
+```
 4. Weather Monitoring Station (WMS)
 Topic: telemetry/WMS-PLANT-01/data
-
+```text
 Bash
 $ mosquitto_pub \
   -h api.connect.indusustain.co.in \
@@ -76,9 +78,10 @@ $ mosquitto_pub \
     "wind_speed(m/s)": 4.1,
     "humidity(%)": 42.0
   }'
+```
 5. Automatic Robotic Cleaning System (ARCS)
 Topic: telemetry/ARCS-ROBOT-01/data
-
+```text
 Bash
 $ mosquitto_pub \
   -h api.connect.indusustain.co.in \
@@ -93,9 +96,10 @@ $ mosquitto_pub \
     "travel_speed(m/s)": 0.35,
     "status_code": 0
   }'
+```
 6. Main Plant Energy Meter (HT Metering)
 Topic: telemetry/HT-METER-01/data
-
+```text
 Bash
 $ mosquitto_pub \
   -h api.connect.indusustain.co.in \
@@ -109,5 +113,106 @@ $ mosquitto_pub \
     "export_energy(kWh)": 24580.5,
     "power_factor": 0.99,
     "frequency(Hz)": 50.02
+  }'
+```
+7. Water Management System (WMS)
+Tracks pump operations, reservoir storage, flow rates, and water pressure.
+```text
+$ mosquitto_pub \
+  -h api.connect.indusustain.co.in \
+  -p 1883 \
+  -t "telemetry/WMS-PUMP-HOUSE-02/data" \
+  -m '{
+    "device_id": "WMS-PUMP-HOUSE-02",
+    "entity_type": "WATER_MANAGEMENT",
+    "inlet_flow_rate(m3/h)": 145.2,
+    "outlet_flow_rate(m3/h)": 140.0,
+    "reservoir_level(%)": 78.4,
+    "line_pressure(bar)": 4.2,
+    "pump_status": 1,
+    "water_ph": 7.2,
+    "turbidity(NTU)": 1.1
+  }'
+```
+8. Sewage Treatment Plant (STP)
+Monitors biological treatment parameters, chemical levels, and discharge quality.
+```text
+mosquitto_pub \
+  -h api.connect.indusustain.co.in \
+  -p 1883 \
+  -t "telemetry/STP-PLANT-01/data" \
+  -m '{
+    "device_id": "STP-PLANT-01",
+    "entity_type": "SEWAGE_TREATMENT",
+    "influent_flow(m3/h)": 85.0,
+    "dissolved_oxygen(mg/L)": 2.4,
+    "ph_level": 7.5,
+    "cod_level(mg/L)": 110.0,
+    "bod_level(mg/L)": 28.5,
+    "tss(mg/L)": 18.2,
+    "aerator_status": 1,
+    "sludge_level(m)": 1.65
+  }'
+```
+9.Transmission Line Monitoring System (TLMS)
+Tracks high-voltage electrical parameters, conductor temperature, and ambient environmental conditions.
+```text
+$ mosquitto_pub \
+  -h api.connect.indusustain.co.in \
+  -p 1883 \
+  -t "telemetry/TLMS-LINE-400KV-03/data" \
+  -m '{
+    "device_id": "TLMS-LINE-400KV-03",
+    "entity_type": "TRANSMISSION_LINE",
+    "voltage_phase_a(kV)": 231.2,
+    "voltage_phase_b(kV)": 230.8,
+    "voltage_phase_c(kV)": 231.5,
+    "line_current(A)": 620.4,
+    "frequency(Hz)": 50.02,
+    "conductor_temp(°C)": 48.3,
+    "sag_distance(m)": 8.4,
+    "power_factor": 0.96
+  }'
+```
+
+10.Heavy Industrial Motor / VFD
+Designed for predictive maintenance (PdM) tracking vibration, temperature, load, and power.
+```text
+mosquitto_pub \
+  -h api.connect.indusustain.co.in \
+  -p 1883 \
+  -t "telemetry/MOTOR-CRUSHER-01/data" \
+  -m '{
+    "device_id": "MOTOR-CRUSHER-01",
+    "entity_type": "HEAVY_MOTOR",
+    "motor_speed(RPM)": 1485.0,
+    "current_draw(A)": 312.4,
+    "voltage_supply(V)": 415.0,
+    "winding_temp(°C)": 68.2,
+    "bearing_temp_de(°C)": 54.1,
+    "vibration_rms(mm/s)": 2.3,
+    "power_consumption(kW)": 210.8,
+    "operating_hours": 12450.5,
+    "motor_status": 1
+  }'
+```
+11.Solar Inverter / PV Array
+Tracks generation performance, grid output, and inverter conversion efficiency.
+```text
+mosquitto_pub \
+  -h api.connect.indusustain.co.in \
+  -p 1883 \
+  -t "telemetry/SOLAR-INV-04/data" \
+  -m '{
+    "device_id": "SOLAR-INV-04",
+    "entity_type": "SOLAR_INVERTER",
+    "dc_input_power(kW)": 512.6,
+    "ac_output_power(kW)": 498.2,
+    "dc_voltage(V)": 820.0,
+    "efficiency(%)": 97.19,
+    "daily_energy(kWh)": 3120.5,
+    "inverter_temp(°C)": 41.5,
+    "grid_frequency(Hz)": 49.98,
+    "inverter_status": 1
   }'
 ```
