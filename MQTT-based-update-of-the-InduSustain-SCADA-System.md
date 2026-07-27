@@ -216,3 +216,7 @@ mosquitto_pub \
     "inverter_status": 1
   }'
 ```
+💡 Quick Tips for IoT MQTT Publishing
+Consistent Schema: Stick to a consistent JSON structure across all asset types so your MQTT broker or backend pipeline can parse parameters effortlessly.
+
+Topic Naming Convention: Using telemetry/<ASSET_ID>/data keeps topic hierarchies clean for subscriptions like telemetry/+/data or telemetry/#.
