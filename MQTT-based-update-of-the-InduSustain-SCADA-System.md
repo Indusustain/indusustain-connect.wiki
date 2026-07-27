@@ -223,7 +223,7 @@ Monitors high-stress bearing temperatures, belt alignment, and pull-cord safety 
 Bash
 $ mosquitto_pub \
   -h api.connect.indusustain.co.in \
-  -p [1](https://oxmaint.com/industries/steel-plant/conveyor-maintenance-steel-plant)883 \
+  -p 1883 \
   -t "telemetry/MINING-CONVEYOR-04/data" \
   -m '{
     "device_id": "MINING-CONVEYOR-04",
