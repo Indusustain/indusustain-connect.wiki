@@ -1,4 +1,7 @@
 # Solar String Inverters
+
+_"Kamaldeep Singh began by reframing how founders should look at the country: India is not a single market, it behaves like a continent. For early-stage Jharkhand startups, this means resisting the temptation to target “everyone” and instead going deep into one category, one micro-market, and one clear use case. Founders were encouraged to make the problem smaller, solve that one unit exceptionally well, and use that depth as a foundation for sustainable scale"_
+
 When experts advise "not building a massive, full-plant SCADA on day one," it is important to distinguish between protocol compatibility and product positioning.
 
 It does not mean you physically restrict your hardware so it can only talk to one brand of inverter. It means you design your value proposition and initial workflows around solving ONE primary, urgent problem exceptionally well, rather than trying to build a complex command-and-control suite for every piece of hardware on the site at once.
