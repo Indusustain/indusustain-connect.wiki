@@ -47,6 +47,10 @@ B. Reactive Power ($Q$) and Voltage Control LoopsInverters don't just generate r
 3. Mathematical Closed-Loop PrinciplesA standard PPC control loop relies on closed-loop feedback algorithms (like PI or PID controllers) rather than simple open-loop dispatch:$$\text{Error}(t) = \text{Setpoint}_{\text{POI}}(t) - \text{Measured}_{\text{POI}}(t)$$$$u(t) = K_p \cdot \text{Error}(t) + K_i \int_{0}^{t} \text{Error}(\tau) \, d\tau$$
 $$\text{Error}(t) = \text{Setpoint}_{\text{POI}}(t) - \text{Measured}_{\text{POI}}(t)$$
 
+$$\text{Error}(t) = \text{Setpoint}_{\text{POI}}(t) - \text{Measured}_{\text{POI}}(t)$$
+
+$$u(t) = K_p \cdot \text{Error}(t) + K_i \int_{0}^{t} \text{Error}(\tau) \, \mathrm{d}\tau$$
+
 $$u(t) = K_p \cdot \text{Error}(t) + K_i \int_{0}^{t} \text{Error}(\tau) \, d\tau$$
 
 **Where:**
